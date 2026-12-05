@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties, type FormEvent } from "react";
+import Image from "next/image";
 import { useLanguage } from "./i18n";
 import { Reveal } from "./Reveal";
 import {
@@ -10,132 +11,6 @@ import {
   labelClass,
   selectClass,
 } from "./form-ui";
-
-/**
- * Hand-drawn layered skyline: Dutch gabled houses in three depths,
- * a beacon tower throwing soft light beams, lit windows, a church
- * spire and shimmering water reflections at the base. Pure SVG.
- */
-function Skyline() {
-  return (
-    <svg
-      viewBox="0 0 1440 230"
-      preserveAspectRatio="none"
-      className="block h-[130px] w-full sm:h-[180px]"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="beamL" x1="0" y1="0" x2="1" y2="0.35">
-          <stop offset="0%" stopColor="#F2A33C" stopOpacity="0.5" />
-          <stop offset="100%" stopColor="#F2A33C" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="beamR" x1="1" y1="0" x2="0" y2="0.35">
-          <stop offset="0%" stopColor="#F2A33C" stopOpacity="0.5" />
-          <stop offset="100%" stopColor="#F2A33C" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-
-      {/* far row — palest silhouettes */}
-      <g fill="#0B2545" opacity="0.045">
-        <rect x="40" y="92" width="150" height="126" />
-        <polygon points="30,92 115,48 200,92" />
-        <rect x="290" y="70" width="180" height="148" />
-        <polygon points="280,70 380,20 480,70" />
-        <rect x="540" y="98" width="130" height="120" />
-        <polygon points="532,98 605,60 678,98" />
-        <rect x="860" y="78" width="170" height="140" />
-        <polygon points="850,78 945,30 1040,78" />
-        {/* church spire */}
-        <rect x="1150" y="120" width="64" height="98" />
-        <polygon points="1142,120 1182,44 1222,120" />
-        <rect x="1179" y="26" width="6" height="20" />
-        <rect x="1300" y="96" width="120" height="122" />
-        <polygon points="1292,96 1360,58 1428,96" />
-      </g>
-
-      {/* mid row */}
-      <g fill="#0B2545" opacity="0.085">
-        <path d="M170 218 V132 L232 88 L294 132 V218 Z" />
-        <rect x="420" y="108" width="140" height="110" />
-        <polygon points="412,108 490,66 568,108" />
-        <path d="M660 218 V124 q34 -30 68 0 V218 Z" />
-        <rect x="800" y="116" width="120" height="102" />
-        <path d="M990 218 V128 L1052 84 L1114 128 V218 Z" />
-        <rect x="1240" y="122" width="130" height="96" />
-      </g>
-
-      {/* beacon light beams, behind the front row */}
-      <g className="beacon-beam">
-        <polygon points="742,42 742,66 330,150 330,104" fill="url(#beamL)" />
-        <polygon points="742,42 742,66 1154,150 1154,104" fill="url(#beamR)" />
-      </g>
-
-      {/* front row — detailed gabled houses */}
-      <g fill="#0B2545" opacity="0.16">
-        {/* stepped gable */}
-        <path d="M104 218 V128 h14 v-13 h17 v13 h17 v-13 h17 v13 h14 v90 Z" />
-        <rect x="140" y="96" width="9" height="20" />
-        {/* bell gable */}
-        <path d="M238 218 V120 q42 -36 84 0 V218 Z" />
-        {/* point gable with chimney */}
-        <path d="M368 218 V134 L442 76 L516 134 V218 Z" />
-        <rect x="486" y="82" width="10" height="24" />
-        {/* flat-front block with cornice */}
-        <rect x="566" y="110" width="138" height="108" />
-        <rect x="560" y="102" width="150" height="9" />
-        {/* neck gable */}
-        <path d="M892 218 V142 q7 -5 7 -16 v-9 h26 v9 q0 11 7 16 V218 Z" />
-        {/* stepped gable, mirrored rhythm */}
-        <path d="M986 218 V134 h14 v-13 h17 v13 h17 v-13 h17 v13 h14 v84 Z" />
-        <rect x="1022" y="102" width="9" height="20" />
-        {/* point gable */}
-        <path d="M1136 218 V128 L1210 72 L1284 128 V218 Z" />
-        {/* small house */}
-        <path d="M1330 218 V146 L1380 106 L1430 146 V218 Z" />
-      </g>
-
-      {/* beacon tower, right of centre */}
-      <g>
-        <circle cx="742" cy="44" r="34" fill="#F2A33C" opacity="0.16" className="beacon-halo" />
-        <circle cx="742" cy="44" r="17" fill="#F2A33C" opacity="0.22" className="beacon-halo" />
-        <polygon points="724,218 733,72 751,72 760,218" fill="#0B2545" opacity="0.26" />
-        <rect x="726" y="58" width="32" height="11" rx="2" fill="#0B2545" opacity="0.26" />
-        <circle cx="742" cy="46" r="7.5" fill="#F2A33C" className="beacon-glow" />
-        <g stroke="#F2A33C" strokeWidth="3" strokeLinecap="round" opacity="0.75">
-          <line x1="742" y1="30" x2="742" y2="21" />
-          <line x1="727" y1="36" x2="720" y2="29" />
-          <line x1="757" y1="36" x2="764" y2="29" />
-        </g>
-      </g>
-
-      {/* lit windows — warm, varied */}
-      <g fill="#F2A33C">
-        <rect x="130" y="146" width="10" height="14" rx="1.5" opacity="0.55" />
-        <rect x="158" y="146" width="10" height="14" rx="1.5" opacity="0.35" />
-        <rect x="272" y="140" width="10" height="14" rx="1.5" opacity="0.5" />
-        <rect x="430" y="142" width="11" height="15" rx="1.5" opacity="0.6" />
-        <rect x="596" y="132" width="11" height="14" rx="1.5" opacity="0.45" />
-        <rect x="634" y="132" width="11" height="14" rx="1.5" opacity="0.6" />
-        <rect x="596" y="162" width="11" height="14" rx="1.5" opacity="0.3" />
-        <rect x="1014" y="150" width="10" height="14" rx="1.5" opacity="0.5" />
-        <rect x="1198" y="140" width="11" height="15" rx="1.5" opacity="0.55" />
-        <rect x="1368" y="158" width="10" height="13" rx="1.5" opacity="0.45" />
-        <rect x="478" y="118" width="9" height="12" rx="1.5" opacity="0.4" />
-      </g>
-
-      {/* waterline + shimmering reflections */}
-      <rect x="0" y="216" width="1440" height="2" fill="#0B2545" opacity="0.2" />
-      <g strokeLinecap="round">
-        <line x1="120" y1="224" x2="210" y2="224" stroke="#0B2545" strokeWidth="2" opacity="0.1" />
-        <line x1="420" y1="226" x2="540" y2="226" stroke="#0B2545" strokeWidth="2" opacity="0.08" />
-        <line x1="700" y1="224" x2="790" y2="224" stroke="#F2A33C" strokeWidth="2.5" opacity="0.35" />
-        <line x1="716" y1="228" x2="772" y2="228" stroke="#F2A33C" strokeWidth="2" opacity="0.2" />
-        <line x1="980" y1="225" x2="1090" y2="225" stroke="#0B2545" strokeWidth="2" opacity="0.09" />
-        <line x1="1240" y1="224" x2="1330" y2="224" stroke="#0B2545" strokeWidth="2" opacity="0.1" />
-      </g>
-    </svg>
-  );
-}
 
 interface FormErrors {
   address?: string;
@@ -332,31 +207,42 @@ function OfferForm() {
   );
 }
 
+/**
+ * Hero background — a real dusk photograph of Amsterdam's canal houses
+ * (Damrak) by Max van den Oetelaar on Unsplash, served from the
+ * Unsplash CDN. https://unsplash.com/photos/rvDMd5LvJRA
+ */
+const HERO_PHOTO_URL =
+  "https://images.unsplash.com/photo-1605609075879-88e12425d47a?auto=format&fit=crop&w=2400&q=80";
+
 export function Hero() {
   const { t } = useLanguage();
   return (
-    <section
-      id="top"
-      className="grain relative overflow-hidden bg-[linear-gradient(180deg,#FCFAF4_0%,#F8F4EA_42%,#F3EBD7_76%,#EEDFC2_100%)]"
-    >
-      {/* ambient glows */}
-      <div
-        className="pointer-events-none absolute -top-40 right-[-8%] h-[480px] w-[480px] rounded-full bg-brand/20 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute top-56 -left-48 h-96 w-96 rounded-full bg-navy/6 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute right-[38%] bottom-0 h-72 w-[560px] rounded-full bg-brand/12 blur-3xl"
-        aria-hidden="true"
-      />
-      <div className="relative z-[2] mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8 lg:pt-24">
+    <section id="top" className="grain relative overflow-hidden bg-navy-deep">
+      {/* dusk photo, slowly drifting (Ken Burns) beneath navy overlays */}
+      <div className="absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="kenburns absolute inset-0">
+          <Image
+            src={HERO_PHOTO_URL}
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-[center_38%]"
+          />
+        </div>
+        {/* navy gradient overlays — darkest on the text side */}
+        <div className="absolute inset-0 bg-navy-deep/35" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,24,49,0.86)_0%,rgba(6,24,49,0.66)_46%,rgba(6,24,49,0.93)_100%)] lg:bg-[linear-gradient(100deg,rgba(6,24,49,0.95)_0%,rgba(6,24,49,0.8)_44%,rgba(11,37,69,0.42)_76%,rgba(11,37,69,0.22)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_78%_110%,rgba(242,163,60,0.22),transparent)]" />
+        {/* soft animated amber glow behind the form side */}
+        <div className="glow-pulse absolute top-[14%] right-[5%] h-96 w-96 rounded-full bg-brand/20 blur-3xl" />
+      </div>
+      <div className="relative z-[2] mx-auto max-w-7xl px-4 pt-14 pb-16 sm:px-6 lg:px-8 lg:pt-24 lg:pb-24">
         <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
           <div className="pt-2 lg:pt-12">
             <p
-              className="rise inline-flex items-center gap-2.5 rounded-full border border-navy/10 bg-white/75 px-4 py-2 text-[12.5px] font-bold tracking-[0.16em] text-navy/85 uppercase shadow-[0_2px_10px_-2px_rgba(11,37,69,0.12)] backdrop-blur"
+              className="rise inline-flex items-center gap-2.5 rounded-full border border-cream/25 bg-navy-deep/50 px-4 py-2 text-[12.5px] font-bold tracking-[0.16em] text-cream uppercase shadow-[0_2px_14px_-2px_rgba(0,0,0,0.45)] backdrop-blur-md"
               style={{ "--d": "0ms" } as CSSProperties}
             >
               <span className="relative flex h-2 w-2">
@@ -366,11 +252,11 @@ export function Hero() {
               {t.hero.eyebrow}
             </p>
             <h1
-              className="rise font-display mt-7 text-[42px] leading-[1.03] font-semibold text-balance text-navy sm:text-6xl xl:text-[72px]"
+              className="rise font-display mt-7 text-[42px] leading-[1.03] font-semibold text-balance text-cream sm:text-6xl xl:text-[72px]"
               style={{ "--d": "90ms" } as CSSProperties}
             >
               {t.hero.title}{" "}
-              <span className="relative inline-block text-brand-dark italic">
+              <span className="relative inline-block text-brand-light italic">
                 {t.hero.highlight}
                 <svg
                   viewBox="0 0 200 14"
@@ -390,7 +276,7 @@ export function Hero() {
               </span>
             </h1>
             <p
-              className="rise mt-6 max-w-xl text-lg leading-relaxed text-ink/78"
+              className="rise mt-6 max-w-xl text-lg leading-relaxed text-cream/85"
               style={{ "--d": "180ms" } as CSSProperties}
             >
               {t.hero.sub}
@@ -402,12 +288,12 @@ export function Hero() {
               {t.hero.points.map((point) => (
                 <li
                   key={point}
-                  className="flex items-center gap-3 text-[16px] font-medium text-navy"
+                  className="flex items-center gap-3 text-[16px] font-medium text-cream"
                 >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy shadow-[0_5px_12px_-3px_rgba(11,37,69,0.5)] ring-1 ring-navy/25">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand shadow-[0_5px_14px_-3px_rgba(242,163,60,0.65)] ring-1 ring-brand-light/50">
                     <svg
                       viewBox="0 0 24 24"
-                      className="h-3.5 w-3.5 text-brand"
+                      className="h-3.5 w-3.5 text-navy"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="3"
@@ -430,7 +316,7 @@ export function Hero() {
           >
             {/* warm glow behind the card */}
             <div
-              className="pointer-events-none absolute -inset-5 rounded-[36px] bg-[radial-gradient(closest-side,rgba(242,163,60,0.32),transparent)] blur-xl"
+              className="glow-pulse pointer-events-none absolute -inset-5 rounded-[36px] bg-[radial-gradient(closest-side,rgba(242,163,60,0.38),transparent)] blur-xl"
               aria-hidden="true"
             />
             <div
@@ -452,9 +338,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-      <div className="relative z-[2] mt-16">
-        <Skyline />
-      </div>
     </section>
   );
 }
@@ -463,7 +346,7 @@ export function TrustStrip() {
   const { t } = useLanguage();
   return (
     <section
-      className="relative bg-[linear-gradient(180deg,#0C2749_0%,#081D39_100%)]"
+      className="relative overflow-hidden bg-[linear-gradient(180deg,#0C2749_0%,#081D39_100%)]"
       aria-label="Huurbaken in cijfers"
     >
       <div
@@ -472,6 +355,11 @@ export function TrustStrip() {
       />
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_90%_at_50%_0%,rgba(242,163,60,0.1),transparent)]"
+        aria-hidden="true"
+      />
+      {/* gentle light sweeping across the strip */}
+      <div
+        className="strip-sweep pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-[linear-gradient(100deg,transparent,rgba(242,163,60,0.08),transparent)]"
         aria-hidden="true"
       />
       <div className="relative mx-auto grid max-w-7xl grid-cols-2 px-4 py-12 sm:px-6 lg:grid-cols-4 lg:px-8">

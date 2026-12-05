@@ -157,6 +157,51 @@ body {
   animation: dot-ring 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
 }
 
+/* ---------- Hero photo — slow Ken Burns drift ---------- */
+@keyframes kenburns {
+  from {
+    transform: scale(1) translateY(0);
+  }
+  to {
+    transform: scale(1.09) translateY(-1.2%);
+  }
+}
+.kenburns {
+  animation: kenburns 26s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* ---------- Soft breathing amber glow (hero) ---------- */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+.glow-pulse {
+  animation: glow-pulse 7s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/* ---------- Trust strip — gentle light sweep ---------- */
+@keyframes strip-sweep {
+  from {
+    transform: translateX(-130%);
+  }
+  to {
+    transform: translateX(260%);
+  }
+}
+.strip-sweep {
+  animation: strip-sweep 15s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
 /* ---------- Subtle paper grain for hero / dark sections ---------- */
 .grain {
   position: relative;
@@ -277,6 +322,9 @@ body {
     transition: none;
   }
   .rise,
+  .kenburns,
+  .glow-pulse,
+  .strip-sweep,
   .beacon-glow,
   .beacon-halo,
   .beacon-beam,
