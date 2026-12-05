@@ -1,20 +1,37 @@
 "use client";
 
 import { useLanguage } from "./i18n";
+import { Reveal } from "./Reveal";
+
+function Eyebrow({ children, dark = false }: { children: string; dark?: boolean }) {
+  return (
+    <p
+      className={`text-[13px] font-bold tracking-[0.22em] uppercase ${
+        dark ? "text-brand" : "text-brand-dark"
+      }`}
+    >
+      {children}
+    </p>
+  );
+}
 
 function SectionHeading({
+  eyebrow,
   title,
   sub,
 }: {
+  eyebrow: string;
   title: string;
   sub?: string;
 }) {
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <h2 className="font-display text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
         {title}
       </h2>
       {sub && <p className="mt-3 text-lg text-ink/70">{sub}</p>}
+      <div className="mx-auto mt-6 h-px w-16 bg-brand" aria-hidden="true" />
     </div>
   );
 }
@@ -23,25 +40,39 @@ export function HowItWorks() {
   const { t } = useLanguage();
   return (
     <section id="hoe-het-werkt" className="scroll-mt-20 bg-cream">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionHeading title={t.how.title} sub={t.how.sub} />
-        <div className="relative mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <SectionHeading
+          eyebrow={t.how.eyebrow}
+          title={t.how.title}
+          sub={t.how.sub}
+        />
+        <div className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           <div
-            className="absolute top-7 right-[12%] left-[12%] hidden border-t-2 border-dashed border-navy/15 lg:block"
+            className="absolute top-10 right-[10%] left-[10%] hidden border-t border-dashed border-navy/20 lg:block"
             aria-hidden="true"
           />
           {t.how.steps.map((step, index) => (
-            <div key={step.title} className="relative text-center lg:px-2">
-              <span className="font-display relative z-10 mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-navy text-xl font-semibold text-brand shadow-md">
-                {index + 1}
-              </span>
-              <h3 className="font-display mt-5 text-xl font-semibold text-navy">
-                {step.title}
-              </h3>
-              <p className="mx-auto mt-2 max-w-xs text-[15px] leading-relaxed text-ink/75">
-                {step.body}
-              </p>
-            </div>
+            <Reveal key={step.title} delay={index * 110}>
+              <div className="relative lg:px-2">
+                <span
+                  className="font-display block text-[64px] leading-none font-semibold text-navy/12 select-none"
+                  aria-hidden="true"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="relative z-10 -mt-6 flex h-11 w-11 items-center justify-center rounded-full bg-navy shadow-md">
+                  <span className="font-display text-base font-semibold text-brand">
+                    {index + 1}
+                  </span>
+                </span>
+                <h3 className="font-display mt-5 text-xl font-semibold text-navy">
+                  {step.title}
+                </h3>
+                <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-ink/75">
+                  {step.body}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -53,59 +84,71 @@ export function Comparison() {
   const { t } = useLanguage();
   return (
     <section className="bg-white">
-      <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionHeading title={t.compare.title} sub={t.compare.sub} />
-        <div className="mt-12 overflow-hidden rounded-3xl border border-navy/10 shadow-[0_20px_50px_-30px_rgba(11,37,69,0.4)]">
-          <table className="w-full text-left text-[15px]">
-            <thead>
-              <tr className="bg-navy text-cream">
-                <th className="px-5 py-4 font-semibold sm:px-7">
-                  {t.compare.colAspect}
-                </th>
-                <th className="px-5 py-4 font-semibold text-brand sm:px-7">
-                  {t.compare.colUs}
-                </th>
-                <th className="hidden px-5 py-4 font-semibold text-cream/70 sm:table-cell sm:px-7">
-                  {t.compare.colAgent}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {t.compare.rows.map((row, index) => (
-                <tr
-                  key={row.aspect}
-                  className={index % 2 === 0 ? "bg-cream" : "bg-white"}
-                >
-                  <th className="px-5 py-4 font-semibold text-navy sm:px-7">
-                    {row.aspect}
-                    <span className="mt-1 block text-sm font-normal text-ink/55 sm:hidden">
-                      {row.agent}
-                    </span>
+      <div className="mx-auto max-w-5xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <SectionHeading
+          eyebrow={t.compare.eyebrow}
+          title={t.compare.title}
+          sub={t.compare.sub}
+        />
+        <Reveal className="mt-12">
+          <div className="overflow-hidden rounded-3xl border border-navy/10 shadow-[0_20px_50px_-30px_rgba(11,37,69,0.4)]">
+            <table className="w-full text-left text-[15px]">
+              <thead>
+                <tr className="bg-navy text-cream">
+                  <th scope="col" className="px-5 py-4 font-semibold sm:px-7">
+                    {t.compare.colAspect}
                   </th>
-                  <td className="px-5 py-4 font-medium text-navy sm:px-7">
-                    <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand/25 align-middle">
-                      <svg
-                        viewBox="0 0 24 24"
-                        className="h-3 w-3 text-brand-dark"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="3.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    </span>
-                    {row.us}
-                  </td>
-                  <td className="hidden px-5 py-4 text-ink/60 sm:table-cell sm:px-7">
-                    {row.agent}
-                  </td>
+                  <th scope="col" className="px-5 py-4 font-semibold text-brand sm:px-7">
+                    {t.compare.colUs}
+                  </th>
+                  <th
+                    scope="col"
+                    className="hidden px-5 py-4 font-semibold text-cream/70 sm:table-cell sm:px-7"
+                  >
+                    {t.compare.colAgent}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody>
+                {t.compare.rows.map((row, index) => (
+                  <tr
+                    key={row.aspect}
+                    className={`transition-colors hover:bg-brand/8 ${
+                      index % 2 === 0 ? "bg-cream" : "bg-white"
+                    }`}
+                  >
+                    <th scope="row" className="px-5 py-4 font-semibold text-navy sm:px-7">
+                      {row.aspect}
+                      <span className="mt-1 block text-sm font-normal text-ink/55 sm:hidden">
+                        {row.agent}
+                      </span>
+                    </th>
+                    <td className="px-5 py-4 font-medium text-navy sm:px-7">
+                      <span className="mr-2 inline-flex h-5 w-5 items-center justify-center rounded-full bg-brand/25 align-middle">
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="h-3 w-3 text-brand-dark"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="3.5"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      </span>
+                      {row.us}
+                    </td>
+                    <td className="hidden px-5 py-4 text-ink/60 sm:table-cell sm:px-7">
+                      {row.agent}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -144,39 +187,58 @@ const buyIcons = [
 
 export function WhatWeBuy() {
   const { t } = useLanguage();
+  // Asymmetric editorial rhythm: wide, narrow, narrow, wide.
+  const spans = [
+    "lg:col-span-7",
+    "lg:col-span-5",
+    "lg:col-span-5",
+    "lg:col-span-7",
+  ];
   return (
     <section id="wat-wij-kopen" className="scroll-mt-20 bg-cream">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <SectionHeading title={t.buy.title} sub={t.buy.sub} />
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <SectionHeading
+          eyebrow={t.buy.eyebrow}
+          title={t.buy.title}
+          sub={t.buy.sub}
+        />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {t.buy.cards.map((card, index) => (
-            <article
+            <Reveal
               key={card.title}
-              className="group rounded-3xl border border-navy/10 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+              delay={(index % 2) * 110}
+              className={spans[index]}
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-navy">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="h-6 w-6 text-brand"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.8"
-                >
-                  {buyIcons[index]}
-                </svg>
-              </span>
-              <h3 className="font-display mt-5 text-xl font-semibold text-navy">
-                {card.title}
-              </h3>
-              <p className="mt-2 text-[15px] leading-relaxed text-ink/75">
-                {card.body}
-              </p>
-            </article>
+              <article className="group flex h-full gap-5 rounded-3xl border border-navy/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-lg sm:p-7">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy transition-colors duration-300 group-hover:bg-brand">
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-6 w-6 text-brand transition-colors duration-300 group-hover:text-navy"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    aria-hidden="true"
+                  >
+                    {buyIcons[index]}
+                  </svg>
+                </span>
+                <div>
+                  <h3 className="font-display text-xl font-semibold text-navy">
+                    {card.title}
+                  </h3>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ink/75">
+                    {card.body}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
-        <p className="mx-auto mt-10 max-w-3xl rounded-2xl border border-brand/40 bg-brand/10 px-6 py-4 text-center text-[15px] leading-relaxed font-medium text-navy">
-          {t.buy.note}
-        </p>
+        <Reveal className="mt-10">
+          <p className="mx-auto max-w-3xl border-y border-brand/50 py-5 text-center text-[15px] leading-relaxed font-medium text-navy">
+            {t.buy.note}
+          </p>
+        </Reveal>
       </div>
     </section>
   );
@@ -185,64 +247,85 @@ export function WhatWeBuy() {
 export function About() {
   const { t } = useLanguage();
   return (
-    <section id="over-ons" className="scroll-mt-20 bg-navy">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8">
-        <div>
-          <h2 className="font-display text-3xl font-semibold tracking-tight text-cream sm:text-4xl">
-            {t.about.title}
-          </h2>
-          <p className="mt-5 text-lg leading-relaxed text-cream/85">
-            {t.about.p1}
-          </p>
-          <p className="mt-4 leading-relaxed text-cream/70">{t.about.p2}</p>
-          <ul className="mt-8 space-y-3">
-            {t.about.bullets.map((bullet) => (
-              <li
-                key={bullet}
-                className="flex items-center gap-3 font-medium text-cream"
-              >
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand">
-                  <svg
-                    viewBox="0 0 24 24"
-                    className="h-3.5 w-3.5 text-navy"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                </span>
-                {bullet}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="relative mx-auto w-full max-w-md" aria-hidden="true">
-          <svg viewBox="0 0 320 260" className="w-full">
-            <rect x="30" y="90" width="110" height="130" rx="4" fill="#F7F5F0" opacity="0.14" />
-            <polygon points="22,92 85,44 148,92" fill="#F7F5F0" opacity="0.2" />
-            <rect x="180" y="60" width="120" height="160" rx="4" fill="#F7F5F0" opacity="0.1" />
-            <polygon points="172,62 240,10 308,62" fill="#F7F5F0" opacity="0.16" />
-            <circle cx="240" cy="6" r="5" fill="#F2A33C" />
-            <g stroke="#F2A33C" strokeWidth="3" strokeLinecap="round" opacity="0.85">
-              <line x1="240" y1="14" x2="228" y2="24" />
-              <line x1="240" y1="16" x2="252" y2="24" />
-            </g>
-            <g fill="#F2A33C" opacity="0.9">
-              <rect x="52" y="112" width="16" height="16" rx="2" />
-              <rect x="86" y="112" width="16" height="16" rx="2" />
-              <rect x="52" y="146" width="16" height="16" rx="2" />
-              <rect x="86" y="146" width="16" height="16" rx="2" />
-              <rect x="205" y="88" width="16" height="16" rx="2" />
-              <rect x="240" y="88" width="16" height="16" rx="2" />
-              <rect x="205" y="124" width="16" height="16" rx="2" />
-              <rect x="240" y="124" width="16" height="16" rx="2" />
-            </g>
-            <rect x="72" y="182" width="22" height="38" rx="2" fill="#F2A33C" opacity="0.9" />
-            <rect x="228" y="176" width="24" height="44" rx="2" fill="#F2A33C" opacity="0.9" />
-          </svg>
+    <section id="over-ons" className="grain scroll-mt-20 bg-navy">
+      <div className="relative z-[2] mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+        <div className="grid items-start gap-12 lg:grid-cols-2">
+          <div>
+            <Eyebrow dark>{t.about.eyebrow}</Eyebrow>
+            <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-cream sm:text-4xl">
+              {t.about.title}
+            </h2>
+            <p className="mt-5 text-lg leading-relaxed text-cream/85">
+              {t.about.p1}
+            </p>
+            <p className="mt-4 leading-relaxed text-cream/70">{t.about.p2}</p>
+            <ul className="mt-8 space-y-3">
+              {t.about.bullets.map((bullet) => (
+                <li
+                  key={bullet}
+                  className="flex items-center gap-3 font-medium text-cream"
+                >
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand">
+                    <svg
+                      viewBox="0 0 24 24"
+                      className="h-3.5 w-3.5 text-navy"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </span>
+                  {bullet}
+                </li>
+              ))}
+            </ul>
+            <p className="font-display mt-10 text-lg text-brand italic">
+              {t.about.signature}
+            </p>
+          </div>
+
+          <div className="lg:pt-14">
+            <div className="relative mx-auto w-full max-w-md" aria-hidden="true">
+              <svg viewBox="0 0 320 240" className="w-full">
+                <rect x="30" y="80" width="110" height="130" rx="4" fill="#F7F5F0" opacity="0.14" />
+                <polygon points="22,82 85,36 148,82" fill="#F7F5F0" opacity="0.2" />
+                <rect x="180" y="52" width="120" height="158" rx="4" fill="#F7F5F0" opacity="0.1" />
+                <polygon points="172,54 240,4 308,54" fill="#F7F5F0" opacity="0.16" />
+                <circle cx="240" cy="30" r="16" fill="#F2A33C" opacity="0.25" className="beacon-halo" />
+                <circle cx="240" cy="30" r="5" fill="#F2A33C" className="beacon-glow" />
+                <g fill="#F2A33C" opacity="0.9">
+                  <rect x="52" y="102" width="16" height="16" rx="2" />
+                  <rect x="86" y="102" width="16" height="16" rx="2" />
+                  <rect x="52" y="136" width="16" height="16" rx="2" />
+                  <rect x="86" y="136" width="16" height="16" rx="2" />
+                  <rect x="205" y="80" width="16" height="16" rx="2" />
+                  <rect x="240" y="80" width="16" height="16" rx="2" />
+                  <rect x="205" y="116" width="16" height="16" rx="2" />
+                  <rect x="240" y="116" width="16" height="16" rx="2" />
+                </g>
+                <rect x="72" y="172" width="22" height="38" rx="2" fill="#F2A33C" opacity="0.9" />
+                <rect x="228" y="168" width="24" height="42" rx="2" fill="#F2A33C" opacity="0.9" />
+              </svg>
+            </div>
+
+            <Reveal className="mt-10">
+              <figure className="border-l-2 border-brand pl-6">
+                <blockquote className="font-display text-[22px] leading-snug font-medium text-cream italic">
+                  “{t.about.quote.text}”
+                </blockquote>
+                <figcaption className="mt-4 text-sm text-cream/70">
+                  <span className="font-semibold text-cream">
+                    {t.about.quote.name}
+                  </span>
+                  <span className="block">{t.about.quote.role}</span>
+                </figcaption>
+              </figure>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

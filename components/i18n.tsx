@@ -3,6 +3,7 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useState,
   type ReactNode,
 } from "react";
@@ -17,6 +18,12 @@ const nl = {
     faq: "FAQ",
     contact: "Contact",
     cta: "Gratis bod aanvragen",
+    skip: "Direct naar inhoud",
+  },
+  form: {
+    required: "Vul dit veld in.",
+    email: "Vul een geldig e-mailadres in.",
+    units: "Vul een aantal van 1 of meer in.",
   },
   hero: {
     eyebrow: "Wij kopen huurwoningen in heel Duitsland",
@@ -53,6 +60,13 @@ const nl = {
     successBody:
       "Wij hebben uw gegevens ontvangen en nemen binnen 48 uur contact met u op met een vrijblijvend bod.",
     successAgain: "Nog een pand indienen",
+    successPersonal: (name: string) =>
+      `Bedankt, ${name}. Uw aanvraag is bij ons binnen en wordt persoonlijk bekeken — geen callcenter, geen wachtrij.`,
+    assurance: [
+      "Eén vast aanspreekpunt",
+      "Discrete afhandeling",
+      "Geen verkooppagina's",
+    ],
   },
   trust: [
     { value: "€100M+", label: "Aankoopvolume" },
@@ -61,6 +75,7 @@ const nl = {
     { value: "0%", label: "Makelaarskosten voor u" },
   ],
   how: {
+    eyebrow: "In vier stappen verkocht",
     title: "Hoe het werkt",
     sub: "Van eerste contact tot betaling in vier eenvoudige stappen.",
     steps: [
@@ -83,6 +98,7 @@ const nl = {
     ],
   },
   compare: {
+    eyebrow: "Eerlijk vergeleken",
     title: "Waarom aan Huurbaken verkopen?",
     sub: "Vergelijk zelf: verkopen aan ons of via een traditionele makelaar.",
     colAspect: "",
@@ -122,6 +138,7 @@ const nl = {
     ],
   },
   buy: {
+    eyebrow: "In elke staat welkom",
     title: "Wat wij kopen",
     sub: "Van één huurwoning tot een complete portefeuille — in elke staat.",
     cards: [
@@ -145,6 +162,7 @@ const nl = {
     note: "Ook welkom: achterstallig onderhoud, leegstand, erfenispanden en panden met een complexe eigendomssituatie. Wij kopen in de huidige staat — opruimen of repareren is niet nodig.",
   },
   about: {
+    eyebrow: "Familiebedrijf uit Berlijn",
     title: "Over Huurbaken",
     p1: "Huurbaken is een familiebedrijf uit Berlijn. Wij kopen huurwoningen en appartementencomplexen rechtstreeks van eigenaren — op eigen rekening en met eigen vermogen.",
     p2: "Wij beslissen zelf en snel. Er kijkt geen bank mee en er is geen financieringsvoorbehoud. Het bod dat u van ons ontvangt, staat vast: wij heronderhandelen niet vlak voor de notaris.",
@@ -154,8 +172,15 @@ const nl = {
       "Discrete afhandeling, geen verkooppagina's",
       "Huurders worden netjes geïnformeerd",
     ],
+    signature: "— Familie Huurbaken, Berlijn",
+    quote: {
+      text: "Het bod lag binnen twee dagen op tafel en de huurders konden gewoon blijven wonen. Precies zoals beloofd, van begin tot eind.",
+      name: "Een verkoper over Huurbaken",
+      role: "Meergezinswoning in Berlijn — illustratief voorbeeld",
+    },
   },
   faq: {
+    eyebrow: "Goed om te weten",
     title: "Veelgestelde vragen",
     sub: "Staat uw vraag er niet bij? Neem gerust contact met ons op.",
     items: [
@@ -186,6 +211,7 @@ const nl = {
     ],
   },
   contact: {
+    eyebrow: "Persoonlijk contact",
     title: "Contact",
     sub: "Liever persoonlijk contact? Bel of mail ons — wij reageren binnen één werkdag.",
     company: "Huurbaken GmbH",
@@ -207,6 +233,8 @@ const nl = {
     successTitle: "Bedankt voor uw bericht!",
     successBody: "Wij nemen binnen één werkdag contact met u op.",
     successAgain: "Nog een bericht sturen",
+    successPersonal: (name: string) =>
+      `Bedankt, ${name}. Uw bericht is onderweg naar ons team in Berlijn — u hoort binnen één werkdag van ons.`,
   },
   footer: {
     tagline: "Wij kopen uw huurwoning direct — zonder makelaar, zonder gedoe.",
@@ -223,6 +251,12 @@ const en: typeof nl = {
     faq: "FAQ",
     contact: "Contact",
     cta: "Get a free offer",
+    skip: "Skip to content",
+  },
+  form: {
+    required: "Please fill in this field.",
+    email: "Please enter a valid email address.",
+    units: "Please enter a number of 1 or more.",
   },
   hero: {
     eyebrow: "We buy rental properties across Germany",
@@ -259,6 +293,13 @@ const en: typeof nl = {
     successBody:
       "We have received your details and will contact you within 48 hours with a no-obligation offer.",
     successAgain: "Submit another property",
+    successPersonal: (name: string) =>
+      `Thank you, ${name}. Your request is with us and will be reviewed personally — no call centre, no queue.`,
+    assurance: [
+      "One fixed contact person",
+      "Discreet handling",
+      "No public listings",
+    ],
   },
   trust: [
     { value: "€100M+", label: "Purchase volume" },
@@ -267,6 +308,7 @@ const en: typeof nl = {
     { value: "0%", label: "Agent fees for you" },
   ],
   how: {
+    eyebrow: "Sold in four steps",
     title: "How it works",
     sub: "From first contact to payment in four simple steps.",
     steps: [
@@ -289,6 +331,7 @@ const en: typeof nl = {
     ],
   },
   compare: {
+    eyebrow: "An honest comparison",
     title: "Why sell to Huurbaken?",
     sub: "See for yourself: selling to us versus a traditional agent.",
     colAspect: "",
@@ -328,6 +371,7 @@ const en: typeof nl = {
     ],
   },
   buy: {
+    eyebrow: "Welcome in any condition",
     title: "What we buy",
     sub: "From a single rental house to a complete portfolio — in any condition.",
     cards: [
@@ -351,6 +395,7 @@ const en: typeof nl = {
     note: "Also welcome: deferred maintenance, vacancy, inherited properties and complex ownership situations. We buy as-is — no repairs or clearing out needed.",
   },
   about: {
+    eyebrow: "A family business from Berlin",
     title: "About Huurbaken",
     p1: "Huurbaken is a family-run company based in Berlin. We buy rental houses and apartment buildings directly from owners — on our own account and with our own funds.",
     p2: "We decide ourselves, and we decide quickly. No bank needs to approve, and there is no financing contingency. The offer you receive from us is firm: we do not renegotiate just before the notary.",
@@ -360,8 +405,15 @@ const en: typeof nl = {
       "Discreet process, no public listings",
       "Tenants are informed properly",
     ],
+    signature: "— The Huurbaken family, Berlin",
+    quote: {
+      text: "The offer was on the table within two days and the tenants could simply stay. Exactly as promised, from start to finish.",
+      name: "A seller on Huurbaken",
+      role: "Multi-family house in Berlin — illustrative example",
+    },
   },
   faq: {
+    eyebrow: "Good to know",
     title: "Frequently asked questions",
     sub: "Can't find your question? Feel free to contact us.",
     items: [
@@ -392,6 +444,7 @@ const en: typeof nl = {
     ],
   },
   contact: {
+    eyebrow: "Talk to a person",
     title: "Contact",
     sub: "Prefer to talk to a person? Call or email us — we reply within one business day.",
     company: "Huurbaken GmbH",
@@ -413,6 +466,8 @@ const en: typeof nl = {
     successTitle: "Thank you for your message!",
     successBody: "We will contact you within one business day.",
     successAgain: "Send another message",
+    successPersonal: (name: string) =>
+      `Thank you, ${name}. Your message is on its way to our team in Berlin — you will hear from us within one business day.`,
   },
   footer: {
     tagline: "We buy your rental property directly — no agent, no hassle.",
@@ -439,6 +494,10 @@ const LanguageContext = createContext<LanguageContextValue>({
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("nl");
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
   return (
     <LanguageContext.Provider
       value={{ lang, setLang, t: dictionaries[lang] }}

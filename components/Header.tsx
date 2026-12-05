@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLanguage, type Lang } from "./i18n";
 import { Logo } from "./Logo";
 
@@ -42,9 +42,27 @@ function LangToggle() {
 export function Header() {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-navy/10 bg-cream/90 backdrop-blur">
+    <header
+      className={`sticky top-0 z-50 border-b border-navy/10 bg-cream/90 backdrop-blur transition-shadow duration-300 ${
+        scrolled ? "shadow-[0_10px_30px_-18px_rgba(11,37,69,0.45)]" : ""
+      }`}
+    >
+      <a
+        href="#top"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[60] focus:rounded-full focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-cream"
+      >
+        {t.nav.skip}
+      </a>
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <a href="#top" aria-label="Huurbaken">
           <Logo />
@@ -55,7 +73,7 @@ export function Header() {
             <a
               key={link.key}
               href={link.href}
-              className="text-[15px] font-medium text-navy/75 transition-colors hover:text-navy"
+              className="nav-link text-[15px] font-medium text-navy/75 transition-colors hover:text-navy"
             >
               {t.nav[link.key]}
             </a>
@@ -103,7 +121,7 @@ export function Header() {
 
       {open && (
         <nav
-          className="border-t border-navy/10 bg-cream px-4 pt-2 pb-4 lg:hidden"
+          className="menu-in border-t border-navy/10 bg-cream px-4 pt-2 pb-4 lg:hidden"
           aria-label="Mobile"
         >
           {links.map((link) => (
