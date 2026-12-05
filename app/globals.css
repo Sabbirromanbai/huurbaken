@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme {
+  /* Huurbaken brand palette */
+  --color-navy: #0b2545;
+  --color-navy-deep: #071a33;
+  --color-brand: #f2a33c;
+  --color-brand-dark: #d98a1f;
+  --color-cream: #f7f5f0;
+  --color-ink: #2b3a4a;
+
+  /* Fonts (variables are set by next/font in app/layout.tsx) */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}

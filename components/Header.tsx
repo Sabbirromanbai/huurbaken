@@ -1,0 +1,130 @@
+"use client";
+
+import { useState } from "react";
+import { useLanguage, type Lang } from "./i18n";
+import { Logo } from "./Logo";
+
+const links = [
+  { href: "#hoe-het-werkt", key: "how" },
+  { href: "#wat-wij-kopen", key: "buy" },
+  { href: "#over-ons", key: "about" },
+  { href: "#faq", key: "faq" },
+  { href: "#contact", key: "contact" },
+] as const;
+
+function LangToggle() {
+  const { lang, setLang } = useLanguage();
+  const options: Lang[] = ["nl", "en"];
+  return (
+    <div
+      className="flex items-center rounded-full border border-navy/15 bg-white/70 p-0.5"
+      role="group"
+      aria-label="Language / Taal"
+    >
+      {options.map((option) => (
+        <button
+          key={option}
+          onClick={() => setLang(option)}
+          aria-pressed={lang === option}
+          className={`rounded-full px-2.5 py-1 text-xs font-bold tracking-wide uppercase transition-colors ${
+            lang === option
+              ? "bg-navy text-cream"
+              : "text-navy/60 hover:text-navy"
+          }`}
+        >
+          {option}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Header() {
+  const { t } = useLanguage();
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-navy/10 bg-cream/90 backdrop-blur">
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <a href="#top" aria-label="Huurbaken">
+          <Logo />
+        </a>
+
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
+          {links.map((link) => (
+            <a
+              key={link.key}
+              href={link.href}
+              className="text-[15px] font-medium text-navy/75 transition-colors hover:text-navy"
+            >
+              {t.nav[link.key]}
+            </a>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <LangToggle />
+          <a
+            href="#bod"
+            className="hidden rounded-full bg-brand px-5 py-2.5 text-[15px] font-bold text-navy shadow-sm transition hover:bg-brand-dark sm:inline-block"
+          >
+            {t.nav.cta}
+          </a>
+          <button
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy/15 text-navy lg:hidden"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-label="Menu"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+            >
+              {open ? (
+                <>
+                  <line x1="5" y1="5" x2="19" y2="19" />
+                  <line x1="19" y1="5" x2="5" y2="19" />
+                </>
+              ) : (
+                <>
+                  <line x1="4" y1="7" x2="20" y2="7" />
+                  <line x1="4" y1="12" x2="20" y2="12" />
+                  <line x1="4" y1="17" x2="20" y2="17" />
+                </>
+              )}
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <nav
+          className="border-t border-navy/10 bg-cream px-4 pt-2 pb-4 lg:hidden"
+          aria-label="Mobile"
+        >
+          {links.map((link) => (
+            <a
+              key={link.key}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              className="block rounded-lg px-2 py-2.5 text-base font-medium text-navy/85 hover:bg-navy/5"
+            >
+              {t.nav[link.key]}
+            </a>
+          ))}
+          <a
+            href="#bod"
+            onClick={() => setOpen(false)}
+            className="mt-2 block rounded-full bg-brand px-5 py-3 text-center text-base font-bold text-navy"
+          >
+            {t.nav.cta}
+          </a>
+        </nav>
+      )}
+    </header>
+  );
+}
