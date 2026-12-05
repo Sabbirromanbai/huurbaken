@@ -23,23 +23,39 @@ hassle. Built for a 24-hour build challenge.
 - Original logo: a house with a beacon light on the roof ("baken" is Dutch for
   beacon), drawn as SVG; the same mark is the favicon (`app/icon.svg`).
 
-## Stack
+## Tech stack
 
-- [Next.js](https://nextjs.org) 16 (App Router) + React 19
-- TypeScript
-- Tailwind CSS v4 (theme tokens in `app/globals.css`)
-- Fonts via `next/font/google`: **Inter** (body) + **Fraunces** (display)
+Everything used to build this site, at a glance:
+
+| Area | Technology |
+| ---- | ---------- |
+| Framework | [Next.js](https://nextjs.org) 16 — **App Router**, statically rendered |
+| UI library | React 19 |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS v4 — theme tokens + custom keyframes in `app/globals.css`, no CSS framework components |
+| Logo & favicon | Custom hand-made SVG logo (house + beacon mark) — `components/Logo.tsx`, `public/logo.svg`, favicon in `app/icon.svg` |
+| Illustrations | Hand-drawn inline SVG only (layered Dutch skyline, beacon tower, house motifs) — zero stock photos, zero image files |
+| Fonts | **Fraunces** (display serif) + **Inter** (body), loaded via `next/font/google` |
+| Internationalisation | Hand-rolled NL/EN i18n — React context + a fully typed dictionary (`components/i18n.tsx`); the English dictionary is type-checked against the Dutch one, so no string can be missed |
+| Forms | Client-side React forms with validation, inline errors and personalised success states (demo — no backend) |
+| Animation | Hand-written CSS keyframes + IntersectionObserver scroll reveals; fully respects `prefers-reduced-motion` |
+| Hosting | Deployed on [Vercel](https://vercel.com) |
+| Source | Hosted on GitHub |
 
 ## Colours
 
-| Token      | Hex       | Use                         |
-| ---------- | --------- | --------------------------- |
-| Navy       | `#0B2545` | Trust / headings / sections |
-| Navy deep  | `#071A33` | Footer, hover states        |
-| Amber      | `#F2A33C` | Beacon / CTA / accents      |
-| Amber dark | `#D98A1F` | CTA hover, small highlights |
-| Off-white  | `#F7F5F0` | Background ("cream")        |
-| Ink        | `#2B3A4A` | Body text                   |
+| Token      | Hex       | Use                              |
+| ---------- | --------- | -------------------------------- |
+| Navy       | `#0B2545` | Trust / headings / sections      |
+| Navy mid   | `#14365F` | Gradient depth on dark sections  |
+| Navy deep  | `#061831` | Footer base                      |
+| Amber      | `#F2A33C` | Beacon / CTA / accents           |
+| Amber dark | `#CF8317` | CTA hover, small highlights      |
+| Amber light| `#F8C169` | Gradient highlights              |
+| Off-white  | `#F7F5F0` | Background ("cream")             |
+| Parchment  | `#FBF8F1` | Card-hover warmth                |
+| Sand       | `#EFE5CF` | Hero horizon tone                |
+| Ink        | `#2B3A4A` | Body text                        |
 
 ## Project structure
 
@@ -51,6 +67,8 @@ app/
   icon.svg        Favicon — the house + beacon mark
 components/
   i18n.tsx        NL + EN dictionary, LanguageProvider, useLanguage hook
+  form-ui.tsx     Shared premium form styling, field errors, success mark
+  Reveal.tsx      IntersectionObserver scroll-reveal wrapper
   Logo.tsx        Inline SVG logo (mark + wordmark)
   Header.tsx      Sticky header, nav, NL|EN toggle, mobile menu
   Hero.tsx        Hero, offer form (success state), trust strip, skyline SVG

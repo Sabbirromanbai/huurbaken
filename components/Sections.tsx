@@ -6,11 +6,23 @@ import { Reveal } from "./Reveal";
 function Eyebrow({ children, dark = false }: { children: string; dark?: boolean }) {
   return (
     <p
-      className={`text-[13px] font-bold tracking-[0.22em] uppercase ${
+      className={`inline-flex items-center gap-3 text-[13px] font-bold tracking-[0.22em] uppercase ${
         dark ? "text-brand" : "text-brand-dark"
       }`}
     >
+      <span
+        className={`h-px w-7 bg-gradient-to-r from-transparent ${
+          dark ? "to-brand/70" : "to-brand-dark/60"
+        }`}
+        aria-hidden="true"
+      />
       {children}
+      <span
+        className={`h-px w-7 bg-gradient-to-l from-transparent ${
+          dark ? "to-brand/70" : "to-brand-dark/60"
+        }`}
+        aria-hidden="true"
+      />
     </p>
   );
 }
@@ -27,11 +39,18 @@ function SectionHeading({
   return (
     <div className="mx-auto max-w-2xl text-center">
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-navy sm:text-4xl">
+      <h2 className="font-display mt-4 text-[34px] leading-[1.12] font-semibold text-balance text-navy sm:text-[42px]">
         {title}
       </h2>
-      {sub && <p className="mt-3 text-lg text-ink/70">{sub}</p>}
-      <div className="mx-auto mt-6 h-px w-16 bg-brand" aria-hidden="true" />
+      {sub && <p className="mt-4 text-lg leading-relaxed text-ink/70">{sub}</p>}
+      <div
+        className="mx-auto mt-7 flex items-center justify-center gap-2.5"
+        aria-hidden="true"
+      >
+        <span className="h-px w-14 bg-gradient-to-r from-transparent to-brand/80" />
+        <span className="h-[7px] w-[7px] rotate-45 bg-brand shadow-[0_0_0_3px_rgba(242,163,60,0.18)]" />
+        <span className="h-px w-14 bg-gradient-to-l from-transparent to-brand/80" />
+      </div>
     </div>
   );
 }
@@ -48,24 +67,24 @@ export function HowItWorks() {
         />
         <div className="relative mt-16 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           <div
-            className="absolute top-10 right-[10%] left-[10%] hidden border-t border-dashed border-navy/20 lg:block"
+            className="absolute top-10 right-[10%] left-[10%] hidden border-t border-dashed border-navy/18 lg:block"
             aria-hidden="true"
           />
           {t.how.steps.map((step, index) => (
             <Reveal key={step.title} delay={index * 110}>
-              <div className="relative lg:px-2">
+              <div className="group relative lg:px-2">
                 <span
-                  className="font-display block text-[64px] leading-none font-semibold text-navy/12 select-none"
+                  className="font-display block bg-gradient-to-b from-navy/18 via-navy/10 to-navy/3 bg-clip-text text-[84px] leading-none font-semibold text-transparent transition-all duration-500 select-none group-hover:from-brand-dark/35 group-hover:via-brand/20 group-hover:to-brand/5"
                   aria-hidden="true"
                 >
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="relative z-10 -mt-6 flex h-11 w-11 items-center justify-center rounded-full bg-navy shadow-md">
+                <span className="relative z-10 -mt-7 flex h-11 w-11 items-center justify-center rounded-full bg-navy shadow-[0_10px_20px_-8px_rgba(11,37,69,0.6)] ring-4 ring-cream transition-transform duration-500 group-hover:scale-110">
                   <span className="font-display text-base font-semibold text-brand">
                     {index + 1}
                   </span>
                 </span>
-                <h3 className="font-display mt-5 text-xl font-semibold text-navy">
+                <h3 className="font-display mt-5 text-[22px] font-semibold text-navy">
                   {step.title}
                 </h3>
                 <p className="mt-2 max-w-xs text-[15px] leading-relaxed text-ink/75">
@@ -91,19 +110,19 @@ export function Comparison() {
           sub={t.compare.sub}
         />
         <Reveal className="mt-12">
-          <div className="overflow-hidden rounded-3xl border border-navy/10 shadow-[0_20px_50px_-30px_rgba(11,37,69,0.4)]">
+          <div className="overflow-hidden rounded-3xl border border-navy/10 shadow-[0_28px_60px_-28px_rgba(11,37,69,0.45)] ring-1 ring-navy/5">
             <table className="w-full text-left text-[15px]">
               <thead>
-                <tr className="bg-navy text-cream">
-                  <th scope="col" className="px-5 py-4 font-semibold sm:px-7">
+                <tr className="bg-[linear-gradient(120deg,#0B2545_0%,#14365F_100%)] text-cream">
+                  <th scope="col" className="px-5 py-5 font-semibold sm:px-7">
                     {t.compare.colAspect}
                   </th>
-                  <th scope="col" className="px-5 py-4 font-semibold text-brand sm:px-7">
+                  <th scope="col" className="px-5 py-5 font-semibold text-brand sm:px-7">
                     {t.compare.colUs}
                   </th>
                   <th
                     scope="col"
-                    className="hidden px-5 py-4 font-semibold text-cream/70 sm:table-cell sm:px-7"
+                    className="hidden px-5 py-5 font-semibold text-cream/70 sm:table-cell sm:px-7"
                   >
                     {t.compare.colAgent}
                   </th>
@@ -209,8 +228,14 @@ export function WhatWeBuy() {
               delay={(index % 2) * 110}
               className={spans[index]}
             >
-              <article className="group flex h-full gap-5 rounded-3xl border border-navy/10 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-lg sm:p-7">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy transition-colors duration-300 group-hover:bg-brand">
+              <article className="group relative flex h-full gap-5 overflow-hidden rounded-3xl border border-navy/10 bg-white p-6 shadow-[0_2px_8px_rgba(11,37,69,0.04)] transition-all duration-300 hover:-translate-y-1 hover:border-brand/60 hover:shadow-[0_26px_50px_-22px_rgba(217,138,31,0.4)] hover:ring-1 hover:ring-brand/50 sm:p-7">
+                <span
+                  className="font-display pointer-events-none absolute -top-3 right-4 text-[64px] leading-none font-semibold text-navy/5 transition-colors duration-300 select-none group-hover:text-brand/15"
+                  aria-hidden="true"
+                >
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-navy shadow-[0_8px_16px_-6px_rgba(11,37,69,0.5)] transition-all duration-300 group-hover:bg-[linear-gradient(140deg,#F8C169,#F2A33C)] group-hover:shadow-[0_10px_20px_-6px_rgba(217,138,31,0.6)]">
                   <svg
                     viewBox="0 0 24 24"
                     className="h-6 w-6 text-brand transition-colors duration-300 group-hover:text-navy"
@@ -222,8 +247,8 @@ export function WhatWeBuy() {
                     {buyIcons[index]}
                   </svg>
                 </span>
-                <div>
-                  <h3 className="font-display text-xl font-semibold text-navy">
+                <div className="relative">
+                  <h3 className="font-display text-[22px] font-semibold text-navy">
                     {card.title}
                   </h3>
                   <p className="mt-2 text-[15px] leading-relaxed text-ink/75">
@@ -235,9 +260,27 @@ export function WhatWeBuy() {
           ))}
         </div>
         <Reveal className="mt-10">
-          <p className="mx-auto max-w-3xl border-y border-brand/50 py-5 text-center text-[15px] leading-relaxed font-medium text-navy">
-            {t.buy.note}
-          </p>
+          <div className="relative mx-auto max-w-3xl py-6 text-center">
+            <span
+              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/70 to-transparent"
+              aria-hidden="true"
+            />
+            <span
+              className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-brand/70 to-transparent"
+              aria-hidden="true"
+            />
+            <span
+              className="absolute top-1/2 -left-1 hidden h-[7px] w-[7px] -translate-y-1/2 rotate-45 bg-brand sm:block"
+              aria-hidden="true"
+            />
+            <span
+              className="absolute top-1/2 -right-1 hidden h-[7px] w-[7px] -translate-y-1/2 rotate-45 bg-brand sm:block"
+              aria-hidden="true"
+            />
+            <p className="text-[15px] leading-relaxed font-medium text-navy">
+              {t.buy.note}
+            </p>
+          </div>
         </Reveal>
       </div>
     </section>
@@ -247,12 +290,23 @@ export function WhatWeBuy() {
 export function About() {
   const { t } = useLanguage();
   return (
-    <section id="over-ons" className="grain scroll-mt-20 bg-navy">
+    <section
+      id="over-ons"
+      className="grain relative scroll-mt-20 overflow-hidden bg-[linear-gradient(165deg,#0E2C52_0%,#0B2545_45%,#081D39_100%)]"
+    >
+      <div
+        className="pointer-events-none absolute -top-32 right-[8%] h-96 w-96 rounded-full bg-brand/10 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-40 -left-24 h-96 w-96 rounded-full bg-brand/6 blur-3xl"
+        aria-hidden="true"
+      />
       <div className="relative z-[2] mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
         <div className="grid items-start gap-12 lg:grid-cols-2">
           <div>
             <Eyebrow dark>{t.about.eyebrow}</Eyebrow>
-            <h2 className="font-display mt-3 text-3xl font-semibold tracking-tight text-cream sm:text-4xl">
+            <h2 className="font-display mt-4 text-[34px] leading-[1.12] font-semibold text-balance text-cream sm:text-[42px]">
               {t.about.title}
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-cream/85">
@@ -283,9 +337,15 @@ export function About() {
                 </li>
               ))}
             </ul>
-            <p className="font-display mt-10 text-lg text-brand italic">
-              {t.about.signature}
-            </p>
+            <div className="mt-10 flex items-center gap-4">
+              <span
+                className="h-px w-12 bg-gradient-to-r from-brand/80 to-transparent"
+                aria-hidden="true"
+              />
+              <p className="font-display text-lg text-brand italic">
+                {t.about.signature}
+              </p>
+            </div>
           </div>
 
           <div className="lg:pt-14">
@@ -313,8 +373,14 @@ export function About() {
             </div>
 
             <Reveal className="mt-10">
-              <figure className="border-l-2 border-brand pl-6">
-                <blockquote className="font-display text-[22px] leading-snug font-medium text-cream italic">
+              <figure className="relative border-l-2 border-brand pl-6">
+                <span
+                  className="font-display pointer-events-none absolute -top-9 left-3 text-[92px] leading-none text-brand/22 select-none"
+                  aria-hidden="true"
+                >
+                  &ldquo;
+                </span>
+                <blockquote className="font-display relative text-[22px] leading-snug font-medium text-cream italic">
                   “{t.about.quote.text}”
                 </blockquote>
                 <figcaption className="mt-4 text-sm text-cream/70">

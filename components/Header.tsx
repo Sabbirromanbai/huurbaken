@@ -17,7 +17,7 @@ function LangToggle() {
   const options: Lang[] = ["nl", "en"];
   return (
     <div
-      className="flex items-center rounded-full border border-navy/15 bg-white/70 p-0.5"
+      className="flex items-center rounded-full border border-navy/15 bg-white/70 p-0.5 shadow-[inset_0_1px_2px_rgba(11,37,69,0.06)]"
       role="group"
       aria-label="Language / Taal"
     >
@@ -26,9 +26,9 @@ function LangToggle() {
           key={option}
           onClick={() => setLang(option)}
           aria-pressed={lang === option}
-          className={`rounded-full px-2.5 py-1 text-xs font-bold tracking-wide uppercase transition-colors ${
+          className={`rounded-full px-2.5 py-1 text-xs font-bold tracking-wide uppercase transition-all duration-200 ${
             lang === option
-              ? "bg-navy text-cream"
+              ? "bg-navy text-cream shadow-[0_2px_6px_-1px_rgba(11,37,69,0.45)]"
               : "text-navy/60 hover:text-navy"
           }`}
         >
@@ -53,8 +53,10 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b border-navy/10 bg-cream/90 backdrop-blur transition-shadow duration-300 ${
-        scrolled ? "shadow-[0_10px_30px_-18px_rgba(11,37,69,0.45)]" : ""
+      className={`sticky top-0 z-50 border-b backdrop-blur-md transition-all duration-300 ${
+        scrolled
+          ? "border-navy/12 bg-cream/88 shadow-[0_14px_34px_-18px_rgba(11,37,69,0.45)]"
+          : "border-navy/8 bg-cream/75"
       }`}
     >
       <a
@@ -84,7 +86,7 @@ export function Header() {
           <LangToggle />
           <a
             href="#bod"
-            className="hidden rounded-full bg-brand px-5 py-2.5 text-[15px] font-bold text-navy shadow-sm transition hover:bg-brand-dark sm:inline-block"
+            className="cta hidden rounded-full bg-brand px-5 py-2.5 text-[15px] font-bold text-navy shadow-[0_8px_18px_-8px_rgba(217,138,31,0.7)] transition-all duration-300 hover:-translate-y-px hover:bg-brand-dark sm:inline-block"
           >
             {t.nav.cta}
           </a>
@@ -121,7 +123,7 @@ export function Header() {
 
       {open && (
         <nav
-          className="menu-in border-t border-navy/10 bg-cream px-4 pt-2 pb-4 lg:hidden"
+          className="menu-in border-t border-navy/10 bg-cream/97 px-4 pt-1 pb-4 shadow-[0_24px_40px_-24px_rgba(11,37,69,0.4)] backdrop-blur-md lg:hidden"
           aria-label="Mobile"
         >
           {links.map((link) => (
@@ -129,7 +131,7 @@ export function Header() {
               key={link.key}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="block rounded-lg px-2 py-2.5 text-base font-medium text-navy/85 hover:bg-navy/5"
+              className="block border-b border-navy/6 px-2 py-3.5 text-base font-medium text-navy/85 transition-colors last:border-b-0 hover:bg-navy/5 hover:text-navy"
             >
               {t.nav[link.key]}
             </a>
@@ -137,7 +139,7 @@ export function Header() {
           <a
             href="#bod"
             onClick={() => setOpen(false)}
-            className="mt-2 block rounded-full bg-brand px-5 py-3 text-center text-base font-bold text-navy"
+            className="cta mt-3 block rounded-full bg-brand px-5 py-3.5 text-center text-base font-bold text-navy shadow-[0_10px_22px_-10px_rgba(217,138,31,0.7)]"
           >
             {t.nav.cta}
           </a>

@@ -1,12 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  /* Huurbaken brand palette */
+  /* Huurbaken brand palette — deepened for a richer, more premium system */
   --color-navy: #0b2545;
-  --color-navy-deep: #071a33;
+  --color-navy-mid: #14365f;
+  --color-navy-deep: #061831;
   --color-brand: #f2a33c;
-  --color-brand-dark: #d98a1f;
+  --color-brand-dark: #cf8317;
+  --color-brand-light: #f8c169;
+  --color-brand-pale: #fce3b8;
   --color-cream: #f7f5f0;
+  --color-parchment: #fbf8f1;
+  --color-sand: #efe5cf;
   --color-ink: #2b3a4a;
 
   /* Fonts (variables are set by next/font in app/layout.tsx) */
@@ -16,6 +21,7 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: rgba(11, 37, 69, 0.35) var(--color-cream);
 }
 
 body {
@@ -23,12 +29,35 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+}
+
+/* Fraunces looks best with optical sizing engaged */
+.font-display {
+  font-optical-sizing: auto;
+  letter-spacing: -0.012em;
 }
 
 ::selection {
   background: var(--color-brand);
   color: var(--color-navy);
+}
+
+/* Slim, brand-tinted scrollbar (WebKit) */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 37, 69, 0.32);
+  border-radius: 8px;
+  border: 2px solid var(--color-cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 37, 69, 0.5);
 }
 
 /* Keyboard-visible focus ring everywhere */
@@ -38,31 +67,48 @@ body {
   border-radius: 4px;
 }
 
+/* ---------- Hero entrance (plays once on load, staggered via --d) ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
 /* ---------- Scroll reveal (IntersectionObserver adds .is-visible) ---------- */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(28px);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
 .reveal.is-visible {
   opacity: 1;
   transform: none;
+  will-change: auto;
 }
 
 /* ---------- Beacon glow on the logo mark ---------- */
 @keyframes beacon-pulse {
   0%,
   100% {
-    opacity: 0.25;
+    opacity: 0.3;
     transform: scale(1);
   }
   50% {
-    opacity: 0.65;
-    transform: scale(1.45);
+    opacity: 0.7;
+    transform: scale(1.5);
   }
 }
 .beacon-glow {
@@ -71,14 +117,44 @@ body {
 @keyframes halo-pulse {
   0%,
   100% {
-    opacity: 0.15;
+    opacity: 0.16;
   }
   50% {
-    opacity: 0.45;
+    opacity: 0.5;
   }
 }
 .beacon-halo {
   animation: halo-pulse 3.4s ease-in-out infinite;
+}
+
+/* Beacon light rays — a slow, gentle breathing of the beam */
+@keyframes beam-breathe {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+.beacon-beam {
+  animation: beam-breathe 5.5s ease-in-out infinite;
+}
+
+/* Soft pulse ring around the hero eyebrow dot */
+@keyframes dot-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.dot-ring {
+  animation: dot-ring 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
 }
 
 /* ---------- Subtle paper grain for hero / dark sections ---------- */
@@ -100,7 +176,7 @@ body {
 .faq-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.38s cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .faq-panel.open {
   grid-template-rows: 1fr;
@@ -122,7 +198,7 @@ body {
   }
 }
 .menu-in {
-  animation: menu-in 0.25s ease both;
+  animation: menu-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* ---------- Success check pop ---------- */
@@ -143,7 +219,32 @@ body {
   animation: success-pop 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-/* ---------- Desktop nav underline sweep ---------- */
+/* ---------- Primary CTA sheen sweep on hover ---------- */
+.cta {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 58%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.cta:hover::after {
+  transform: translateX(130%);
+}
+
+/* ---------- Nav / footer link underline sweep ---------- */
 .nav-link {
   position: relative;
 }
@@ -158,7 +259,7 @@ body {
   background: var(--color-brand);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 .nav-link:hover::after,
 .nav-link:focus-visible::after {
@@ -175,8 +276,11 @@ body {
     transform: none;
     transition: none;
   }
+  .rise,
   .beacon-glow,
   .beacon-halo,
+  .beacon-beam,
+  .dot-ring,
   .success-pop,
   .menu-in {
     animation: none;

@@ -36,7 +36,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
       }`}
     >
       <LogoMark className="h-10 w-10 shrink-0" />
-      <span className="text-[22px] font-bold tracking-tight">Huurbaken</span>
+      <span className="font-display text-[23px] font-semibold">Huurbaken</span>
     </span>
   );
 }
